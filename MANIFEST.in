@@ -1,0 +1,19 @@
+include README.md
+include LICENSE
+include DEPLOYMENT.md
+include CONTRIBUTING.md
+include PROJECT_STRUCTURE.md
+include PROJECT_SUMMARY.md
+include requirements-prod.txt
+include docker-compose.yml
+include Dockerfile
+recursive-include src *.py
+recursive-include config *.py
+recursive-include examples *.py
+recursive-include tests *.py
+recursive-include data .gitkeep
+recursive-include output .gitkeep
+global-exclude *.pyc
+global-exclude __pycache__
+global-exclude .DS_Store
+global-exclude Thumbs.db

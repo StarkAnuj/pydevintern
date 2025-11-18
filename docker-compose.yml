@@ -1,0 +1,36 @@
+# Docker Compose for Video Chapter Generator
+version: '3.8'
+
+services:
+  video-chapter-generator:
+    build: .
+    container_name: video-chapters
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./data:/app/data:ro
+      - ./output:/app/output
+      - ./cache:/app/cache
+    environment:
+      - PYTHONPATH=/app
+      - FLASK_ENV=production
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    
+  # Optional: Add nginx for production
+  nginx:
+    image: nginx:alpine
+    container_name: video-chapters-proxy
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - video-chapter-generator
+    restart: unless-stopped
+    profiles:
+      - production
